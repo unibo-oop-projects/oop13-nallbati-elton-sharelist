@@ -42,9 +42,8 @@ public class Model implements ModelInterface {
 	 * 				username utente
 	 * @param password
 	 * 				password utente
-	 * @return un array di tipo Object composto da un
-	 * 				Integer (0 insuccesso o 1 successo) e
-	 * 				String (varie risposte dal server... o Login efettuato con successo)
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String] (esito, descrizione)
 	 */
 	@Override
 	public Object[] login(String username, String password) throws DataIncorrectException{
@@ -80,9 +79,8 @@ public class Model implements ModelInterface {
 	 * 				username utente
 	 * @param password
 	 * 				password utente
-	 * @return un array di tipo Object composto da un
-	 * 				Integer (0 insuccesso o 1 successo) e
-	 * 				String (varie risposte dal server... o Registrazione avvenuta con successo.)
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String] (esito, descrizione)
 	 */
 	@Override
 	public Object[] register(String name, String surname, String username, String password) throws DataIncorrectException{
@@ -114,9 +112,10 @@ public class Model implements ModelInterface {
 	 * 				username utente
 	 * @param password
 	 * 				password utente
-	 * @return un array di tipo Object composto da un
-	 * 				Integer (0 insuccesso o 1 successo) e
-	 * 				String (varie risposte dal server... o Registrazione avvenuta con successo.)
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String] (esito, descrizione),
+	 * 				[Integer] [String] (id lista, descrizione lista),
+	 * 				...
 	 */
 	@Override
 	public Object[][] loadList(String username, String password) throws DataIncorrectException{
