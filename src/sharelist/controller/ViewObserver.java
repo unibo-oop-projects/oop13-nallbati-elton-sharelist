@@ -1,0 +1,24 @@
+package sharelist.controller;
+
+public interface ViewObserver {
+	void accessApplication();
+	void commandLogin(String username, String password);
+	void commandRegister(Object[] arg);
+	void commandLoadList();
+	void commandLoadList(String username, String password);
+	void commandAddList(Object[] arg);
+	void commandEditList(Object[] arg);
+	void commandDeleteList(Object[] arg);
+	void commandLoadAttivita(String username, String password, String idList);
+	void commandLoadAttivitaFromView(String idList);
+	void commandAddAttivita(Object[] arg);
+	void commandEditAttivita(Object[] o);
+	void commandDeleteAttivita(Object[] arg);
+	void commandLoadMember(String idList);
+	void commandAggiungiMember(String username_new_person, String id_list, String list);
+	void commandDeleteMember(String id, String id_list);
+	void commandLoadNotification();
+	void commandAccettaListaNotification(String id, String id_list);
+	void commandReadNotification();
+	void commandQuit();
+}
