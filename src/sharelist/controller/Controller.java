@@ -46,7 +46,9 @@ public class Controller implements ViewObserver{
 		this.model = model;
 	}
 	
-	
+	/**
+	 * Accede all'account utente logato correttamente
+	 */
 	@Override
 	public void accessApplication(){
 		this.applicationView = new ApplicationView("Utente: "+this.username);
@@ -56,75 +58,104 @@ public class Controller implements ViewObserver{
 	}
 	
 	/**
-	 * Invia le credenziali al server per effettuare il login utente.
+	 * Effettua il login utente
 	 * 
 	 * @param username
 	 * 				username utente
 	 * @param password
 	 * 				password utente
-	 * @return un array di tipo Object composto da
-	 * 				[Integer]	esito
-	 * 				[String]	descrizione
 	 */
 	@Override
 	public void commandLogin(String username, String password){
 		this.username = username;
 		this.password = password;
 		try{
+			/* Chiedo al Modello di effetuare il login */
 			Object[] access = this.model.login(username, password);
 			Integer success = (Integer)access[0];
 			if(success==1){
+				/* Login effettuato con successo */
 				this.view.loginResponse();
 				accessApplication();
 			} else {
+				/* Accesso fallito */
 				this.view.commandFailed(new String((String)access[1]));
 			}
-			
 		} catch (Exception e){
 			this.view.commandFailed(e.getMessage());
 		}
 	}
 	
+	/**
+	 * Effettua la registrazione utente
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: name, surname, username, password
+	 */
 	@Override
 	public void commandRegister(Object[] o){
 		try{
+			/* Chiedo al Modello di effetuare una nuova registrazione utente */
 			Object[] register =  this.model.register((String)o[0], (String)o[1], (String)o[2], (String)o[3]);
+			/* Chiedo alla View di visualizzare l'esito della registrazione */
 			this.view.commandRegisterOk(new String((String)register[1]));
 		} catch (Exception e){
 			this.view.commandFailed(e.getMessage());
 		}
 	}
 	
+	/**
+	 * Effettua il caricamento delle liste utente logato
+	 */
 	@Override
 	public void commandLoadList(){
 		this.commandLoadList(this.username, this.password);
 	}
 	
+	/**
+	 * Effettua il caricamento delle liste utente
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 */
 	@Override
 	public void commandLoadList(String username, String password){
 		try{
+			/* Chiedo al Modello di caricare le liste */
 			Object[][] list = this.model.loadList(username, password);
 			Integer success = (Integer)list[0][0];
 			if(success > 0){
+				/* Caricamento liste effettuato con successo */
 				this.commandLoadNotification();
 				this.applicationView.loadList(list);
 			} else {
+				/* Caricamento liste fallito */
 				this.applicationView.commandFailed(new String((String)list[0][1]));
 			}
-			
 		} catch (Exception e){
 			this.applicationView.commandFailed(e.getMessage());
 		}
 	}
 	
+	/**
+	 * Effettua l'aggiunta di una nuova lista
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: nome lista
+	 */
 	@Override
 	public void commandAddList(Object[] o){
 		try{
+			/* Chiedo al Modello di aggiungere una nuova liste */
 			Object[] addList =  this.model.addList(this.username, this.password, (String)o[0]);
 			Integer success = (Integer)addList[0];
 			if(success > 0){
+				/* Aggiunta lista effettuato con successo, quindi carico elenco liste */
 				this.commandLoadList(this.username, this.password);
 			} else {
+				/* Aggiunta lista fallita */
 				this.view.commandFailed(new String((String)addList[1]));
 			}
 		} catch (Exception e){
