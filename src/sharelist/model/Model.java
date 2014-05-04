@@ -158,7 +158,7 @@ public class Model implements ModelInterface {
 	}
 	
 	/**
-	 * Aggiunge una lista al database.
+	 * Aggiunge una nuova lista.
 	 * 
 	 * @param username
 	 * 				username utente
@@ -233,51 +233,80 @@ public class Model implements ModelInterface {
 		}
 	}
 	
+	/**
+	 * Elimina una lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param id
+	 * 				id lista
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] deleteList(String username, String password, String id) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/deletelist.php";
 			String[] paramName = {"username", "password", "id"};
 			String[] paramVal = {username, password, id};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Aggiunge una nuova lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String]	(esito, descrizione),
+	 * 				[Integer] [Integer]	[String] [Integer] [String] (id, id lista, attivita, completo, note),
+	 * 				...
+	 */
 	@Override
 	public Object[][] loadAttivita(String username, String password, String idList) throws DataIncorrectException{
-		String exception = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		Object[][] response = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/attivita.php";
 			String[] paramName = {"username", "password", "idlist"};
 			String[] paramVal = {username, password, idList};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			final JSONArray arr = obj.getJSONArray("response");
 			final int n = arr.length();
 			response = new Object[n+1][5];
 			
-			response[0][0] = successResponse;
-			response[0][1] = messageResponse;
+			/* Popolo 'response' con l'esito del server */
+			response[0][0] = this.successResponse;
+			response[0][1] = this.messageResponse;
 			
+			/* Continuo a popolare 'response' con le attivita' */
 			for (int i = 1; i < n+1; i++) {
 				final JSONObject attivita = arr.getJSONObject(i-1);
 			      response[i][0] = attivita.getInt("id");
@@ -286,106 +315,173 @@ public class Model implements ModelInterface {
 			      response[i][3] = attivita.getInt("completo");
 			      response[i][4] = attivita.getString("note");
 			}
-			
+			/* Ritorno la risposta al Controllore */
 			return response;
-			
 		} catch (Exception e){
-			exception = NO_RESPONSE;
-			throw new DataIncorrectException(exception);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Aggiunge un'attivita'.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 * @param newAttivita
+	 * 				nome attivita'
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] addAttivita(String username, String password, String idList, String newAttivita) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/addattivita.php";
 			String[] paramName = {"username", "password", "idlist", "newattivita"};
 			String[] paramVal = {username, password, idList, newAttivita};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Modifica il nome di un'attivita'.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 * @param idAttivita'
+	 * 				id attivita'
+	 * * @param attivita
+	 * 				nome attivita'
+	 * * @param completo
+	 * 				completo
+	 * @param note
+	 * 				note
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] editAttivita(String username, String password, String idList, String idAttivita, String attivita, String completo, String note) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/editattivita.php";
 			String[] paramName = {"username", "password", "idlist", "idattivita", "attivita", "completo", "note"};
 			String[] paramVal = {username, password, idList, idAttivita, attivita, completo, note};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Elimina un'attivita'.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 * @param idAttivita
+	 * 				id attivita'
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] deleteAttivita(String username, String password, String idList, String idAttivita) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/deleteattivita.php";
 			String[] paramName = {"username", "password", "idlist", "idattivita"};
 			String[] paramVal = {username, password, idList, idAttivita};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Carica i membri di una lista, compreso il proprietario.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String]	(esito, descrizione),
+	 * 				[Integer] [String] [String] [String] (id, username, id lista, stato),
+	 * 				...
+	 */
 	@Override
 	public Object[][] loadMember(String username, String password, String idList) throws DataIncorrectException{
-		String exception = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		Object[][] response = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/member.php";
 			String[] paramName = {"username", "password", "idlist"};
 			String[] paramVal = {username, password, idList};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			final JSONArray arr = obj.getJSONArray("response");
 			final int n = arr.length();
 			response = new Object[n+1][5];
 			
-			response[0][0] = successResponse;
-			response[0][1] = messageResponse;
+			/* Popolo 'response' con l'esito del server */
+			response[0][0] = this.successResponse;
+			response[0][1] = this.messageResponse;
 			
+			/* Continuo a popolare 'response' con i membri */
 			for (int i = 1; i < n+1; i++) {
 				final JSONObject attivita = arr.getJSONObject(i-1);
 			      response[i][0] = attivita.getInt("id");
@@ -403,82 +499,130 @@ public class Model implements ModelInterface {
 			      }
 			}
 			
+			/* Ritorno la risposta al Controllore */
 			return response;
-			
 		} catch (Exception e){
-			exception = NO_RESPONSE;
-			throw new DataIncorrectException(exception);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Aggiunge un nuovo membro ad una lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param username_new_person
+	 * 				username nuovo membro
+	 * @param id_list
+	 * 				id lista
+	 * @param list
+	 * 				nome lista
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] addMember(String username, String password, String username_new_person, String id_list, String list) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/addmember.php";
 			String[] paramName = {"username", "password", "username_new_person", "id_list", "list"};
 			String[] paramVal = {username, password, username_new_person, id_list, list};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Cancella un membro dalla lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param id
+	 * 				id membro
+	 * @param id_list
+	 * 				id lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] deleteMember(String username, String password, String id, String id_list) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/deletemember.php";
 			String[] paramName = {"username", "password", "id", "id_list"};
 			String[] paramVal = {username, password, id, id_list};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Carica le notifiche.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer] [String]	(esito, descrizione),
+	 * 				[Integer] [String] [Integer] [Integer] [Integer] [Integer] [String] (id, username del proprietario, letto, azione, id azione, id lista, descrizione),
+	 * 				...
+	 */
 	@Override
 	public Object[][] loadNotification(String username, String password) throws DataIncorrectException{
-		String exception = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		Object[][] response = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/notification.php";
 			String[] paramName = {"username", "password"};
 			String[] paramVal = {username, password};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			final JSONArray arr = obj.getJSONArray("response");
 			final int n = arr.length();
 			response = new Object[n+1][7];
 			
-			response[0][0] = successResponse;
-			response[0][1] = messageResponse;
+			/* Popolo 'response' con l'esito del server */
+			response[0][0] = this.successResponse;
+			response[0][1] = this.messageResponse;
 			
+			/* Continuo a popolare 'response' con le notifiche */
 			for (int i = 1; i < n+1; i++) {
 				final JSONObject attivita = arr.getJSONObject(i-1);
 			      response[i][0] = attivita.getInt("id");
@@ -490,61 +634,86 @@ public class Model implements ModelInterface {
 			      response[i][6] = attivita.getString("description");
 			}
 			
+			/* Ritorno la risposta al Controllore */
 			return response;
-			
 		} catch (Exception e){
-			exception = NO_RESPONSE;
-			throw new DataIncorrectException(exception);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Invia notifica al server che l'utente ha accettato a partecipare ad una lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param id
+	 * 				id notifica
+	 * @param id_list
+	 * 				id lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] acceptListNotification(String username, String password, String id, String id_list) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/acceptlistnotification.php";
 			String[] paramName = {"username", "password", "id", "id_list"};
 			String[] paramVal = {username, password, id, id_list};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			// Prima di return in future implementazioni salvare username e password per sucessivi login
-			// this.add(new Login(username, password));
-			
-			return new Object[]{successResponse,messageResponse};
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Invia notifica al server che l'utente ha letto le notifiche.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] readNotification(String username, String password) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/readnotification.php";
 			String[] paramName = {"username", "password"};
 			String[] paramVal = {username, password};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			// Prima di return in future implementazioni salvare username e password per sucessivi login
-			// this.add(new Login(username, password));
-			
-			return new Object[]{successResponse,messageResponse};
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
