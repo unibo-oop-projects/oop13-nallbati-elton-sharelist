@@ -12,6 +12,12 @@ import sharelist.view.login.LoginView;
  */
 
 public class Main{
+	/**
+	 * Main dell'applicazione
+	 * 
+	 * @param args
+	 * 				eventuali parametri d'ingresso
+	 */
 	public static void main(String[] args){
 		Controller controller = new Controller();
 		Model model = new Model();

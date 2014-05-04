@@ -5,6 +5,12 @@ import sharelist.view.application.ApplicationViewInterface;
 import sharelist.view.login.LoginViewInterface;
 import sharelist.model.*;
 
+/**
+ * Intercetta gli eventi della View, commanda le modifiche al Modello, cambia la View
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class Controller implements ViewObserver{
 	
 	private LoginViewInterface view;
@@ -13,17 +19,33 @@ public class Controller implements ViewObserver{
 	private String username;
 	private String password;
 	
+	/**
+	 * Costruttore del Controllore
+	 */
 	public Controller(){
 	}
 
+	/**
+	 * Setta la View al Controllore
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public void setView(LoginViewInterface view) {
 		this.view = view;
 		this.view.attachViewObserver(this);
 	}
 
+	/**
+	 * Setta il Modello al Controllore
+	 * 
+	 * @param model
+	 * 				Modello
+	 */
 	public void setModel(ModelInterface model) {
 		this.model = model;
 	}
+	
 	
 	@Override
 	public void accessApplication(){
@@ -33,6 +55,17 @@ public class Controller implements ViewObserver{
 		this.commandLoadNotification();
 	}
 	
+	/**
+	 * Invia le credenziali al server per effettuare il login utente.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public void commandLogin(String username, String password){
 		this.username = username;

@@ -1,5 +1,12 @@
 package sharelist.controller;
 
+/**
+ * Interfaccia del Controllore dell'applicazione.
+ * La classe che vorra' sviluppare il controllore dell'applicazione dovra' implementare questa interfaccia.
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public interface ViewObserver {
 	void accessApplication();
 	void commandLogin(String username, String password);
