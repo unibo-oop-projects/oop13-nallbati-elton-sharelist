@@ -152,7 +152,7 @@ public class Controller implements ViewObserver{
 			Object[] addList =  this.model.addList(this.username, this.password, (String)o[0]);
 			Integer success = (Integer)addList[0];
 			if(success > 0){
-				/* Aggiunta lista effettuato con successo, quindi carico elenco liste */
+				/* Aggiunta lista effettuato con successo, quindi ricarico elenco liste */
 				this.commandLoadList(this.username, this.password);
 			} else {
 				/* Aggiunta lista fallita */
@@ -163,14 +163,23 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua la modifica di una nuova lista
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: id lista, nome lista
+	 */
 	@Override
 	public void commandEditList(Object[] o){
 		try{
+			/* Chiedo al Modello di modificare una lista */
 			Object[] addList =  this.model.editList(this.username, this.password, (String)o[0], (String)o[1]);
 			Integer success = (Integer)addList[0];
 			if(success > 0){
+				/* Modifica lista effettuato con successo, quindi ricarico elenco liste */
 				this.commandLoadList(this.username, this.password);
 			} else {
+				/* Modifica lista fallita */
 				this.view.commandFailed(new String((String)addList[1]));
 			}
 		} catch (Exception e){
@@ -178,14 +187,23 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua la cancellazione di una lista
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: id lista
+	 */
 	@Override
 	public void commandDeleteList(Object[] o){
 		try{
+			/* Chiedo al Modello di cancellare una lista */
 			Object[] deleteList =  this.model.deleteList(this.username, this.password, (String)o[0]);
 			Integer success = (Integer)deleteList[0];
 			if(success > 0){
+				/* Cancellazione lista effettuato con successo, quindi ricarico elenco liste */
 				this.commandLoadList(this.username, this.password);
 			} else {
+				/* Cancellazione lista fallita */
 				this.view.commandFailed(new String((String)deleteList[1]));
 			}
 		} catch (Exception e){
@@ -193,25 +211,43 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
-	@Override
-	public void commandLoadAttivita(String username, String password, String idList){
-		try{
-			Object[][] attivita = this.model.loadAttivita(username, password, idList);
-			Integer success = (Integer)attivita[0][0];
-			if(success > 0){
-				this.applicationView.loadAttivita(attivita);
-			} else {
-				this.applicationView.commandFailed(new String((String)attivita[0][1]));
-			}
-			
-		} catch (Exception e){
-			this.applicationView.commandFailed(e.getMessage());
-		}
-	}
-	
+	/**
+	 * Effettua il caricamento delle attivita' utente logato
+	 * 
+	 * @param idList
+	 * 				id lista
+	 */
 	@Override
 	public void commandLoadAttivitaFromView(String idList){
 		this.commandLoadAttivita(this.username, this.password, idList);
+	}
+	
+	/**
+	 * Effettua il caricamento delle attivita'
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param idList
+	 * 				id lista
+	 */
+	@Override
+	public void commandLoadAttivita(String username, String password, String idList){
+		try{
+			/* Chiedo al Modello di caricare le attivita' */
+			Object[][] attivita = this.model.loadAttivita(username, password, idList);
+			Integer success = (Integer)attivita[0][0];
+			if(success > 0){
+				/* Caricamento attivita' effettuato con successo */
+				this.applicationView.loadAttivita(attivita);
+			} else {
+				/* Caricamento attivita' fallito */
+				this.applicationView.commandFailed(new String((String)attivita[0][1]));
+			}
+		} catch (Exception e){
+			this.applicationView.commandFailed(e.getMessage());
+		}
 	}
 	
 	@Override
@@ -351,6 +387,9 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Uscita dall'applicazione
+	 */
 	@Override
 	public void commandQuit(){
 		System.exit(0);

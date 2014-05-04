@@ -16,8 +16,8 @@ public interface ViewObserver {
 	void commandAddList(Object[] arg);
 	void commandEditList(Object[] arg);
 	void commandDeleteList(Object[] arg);
-	void commandLoadAttivita(String username, String password, String idList);
 	void commandLoadAttivitaFromView(String idList);
+	void commandLoadAttivita(String username, String password, String idList);
 	void commandAddAttivita(Object[] arg);
 	void commandEditAttivita(Object[] o);
 	void commandDeleteAttivita(Object[] arg);
