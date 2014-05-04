@@ -43,7 +43,8 @@ public class Model implements ModelInterface {
 	 * @param password
 	 * 				password utente
 	 * @return un array di tipo Object composto da
-	 * 				[Integer] [String] (esito, descrizione)
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
 	 */
 	@Override
 	public Object[] login(String username, String password) throws DataIncorrectException{
@@ -80,7 +81,8 @@ public class Model implements ModelInterface {
 	 * @param password
 	 * 				password utente
 	 * @return un array di tipo Object composto da
-	 * 				[Integer] [String] (esito, descrizione)
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
 	 */
 	@Override
 	public Object[] register(String name, String surname, String username, String password) throws DataIncorrectException{
@@ -113,8 +115,8 @@ public class Model implements ModelInterface {
 	 * @param password
 	 * 				password utente
 	 * @return un array di tipo Object composto da
-	 * 				[Integer] [String] (esito, descrizione),
-	 * 				[Integer] [String] (id lista, descrizione lista),
+	 * 				[Integer] [String]	(esito, descrizione),
+	 * 				[Integer] [String]	(id lista, descrizione lista),
 	 * 				...
 	 */
 	@Override
@@ -155,49 +157,79 @@ public class Model implements ModelInterface {
 		}
 	}
 	
+	/**
+	 * Aggiunge una lista al database.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param newList
+	 * 				nome lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] addList(String username, String password, String newList) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/addlist.php";
 			String[] paramName = {"username", "password", "newlist"};
 			String[] paramVal = {username, password, newList};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
+	/**
+	 * Modifica il nome di una lista.
+	 * 
+	 * @param username
+	 * 				username utente
+	 * @param password
+	 * 				password utente
+	 * @param id
+	 * 				id lista
+	 * @param editList
+	 * 				nuovo nome lista
+	 * 
+	 * @return un array di tipo Object composto da
+	 * 				[Integer]	esito
+	 * 				[String]	descrizione
+	 */
 	@Override
 	public Object[] editList(String username, String password, String id, String editList) throws DataIncorrectException{
-		String message = null;
-		Integer successResponse = null;
-		String messageResponse  = null;
 		try{
+			/* Invio un modulo http di tipo POST */
 			String urlStr = "http://www.lionsapp.com/oop/editlist.php";
 			String[] paramName = {"username", "password", "id", "editlist"};
 			String[] paramVal = {username, password, id, editList};
 			String responseHttp = httpPost(urlStr, paramName, paramVal);
 			
+			/* Decodifico la risposta JSON del server */
 			final JSONObject obj = new JSONObject(responseHttp);
-			successResponse = obj.getInt("success");
-			messageResponse = obj.getString("message");
+			this.successResponse = obj.getInt("success");
+			this.messageResponse = obj.getString("message");
 			
-			return new Object[]{successResponse,messageResponse};
-
+			/* Ritorno la risposta al Controllore */
+			return new Object[]{this.successResponse,this.messageResponse};
 		} catch (Exception e){
-			message = NO_RESPONSE;
-			throw new DataIncorrectException(message);
+			/* Lancio eccezione se il server per qualsiasi motivo non risponde */
+			this.message = NO_RESPONSE;
+			throw new DataIncorrectException(this.message);
 		}
 	}
 	
