@@ -19,6 +19,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Invita Persona a partecipare ad una lista
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class AggiungiPersona extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -27,6 +33,12 @@ public class AggiungiPersona extends JDialog {
 	
 	private JTextField textField_NuovaPersona;
 
+	/**
+	 * Costruttore AggiungiPersona
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public AggiungiPersona(ApplicationView view) {
 		super(view);
 		setTitle("Invita Persona");
@@ -102,15 +114,23 @@ public class AggiungiPersona extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_NuovaPersona.setText("");
 	}
-		
+	
+	/**
+	 *  Ritorna email persona invitata
+	 */
 	public String getNuovaPersona(){
 		return this.textField_NuovaPersona.getText();
 	}

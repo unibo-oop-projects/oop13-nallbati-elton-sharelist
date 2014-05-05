@@ -351,7 +351,7 @@ public class Controller implements ViewObserver{
 	 * 
 	 * @param username_new_person
 	 * 				username nuovo membro
-	 * @param idList
+	 * @param id_list
 	 * 				id lista
 	 * @param list
 	 * 				nome lista
@@ -379,7 +379,7 @@ public class Controller implements ViewObserver{
 	 * 
 	 * @param id
 	 * 				id membro
-	 * @param idList
+	 * @param id_list
 	 * 				id lista
 	 */
 	@Override
@@ -426,7 +426,7 @@ public class Controller implements ViewObserver{
 	 * 
 	 * @param id
 	 * 				id notifica
-	 * @param idList
+	 * @param id_list
 	 * 				id lista
 	 */
 	@Override

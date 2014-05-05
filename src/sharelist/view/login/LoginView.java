@@ -38,9 +38,6 @@ public class LoginView extends JFrame implements LoginViewInterface {
 	
 	/**
 	 * Costruttore LoginView
-	 * 
-	 * @param view
-	 * 				View
 	 */
 	public LoginView(){
 		super(WINDOW_TITLE);

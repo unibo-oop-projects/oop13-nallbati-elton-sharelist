@@ -24,6 +24,12 @@ import javax.swing.JList;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
 
+/**
+ * Condividi lista con altre persone
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class CondividiLista extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -36,6 +42,12 @@ public class CondividiLista extends JDialog {
 	public JLabel lblLista;
 	private JButton btnEliminaMembro;
 	
+	/**
+	 * Costruttore CondividiLista
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public CondividiLista(ApplicationView view) {
 		super(view);
 		setResizable(false);
@@ -142,35 +154,57 @@ public class CondividiLista extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto invita persona
+	/**
+	 *  Ritorna true se abbiamo premuto invita persona
+	 */
 	public boolean invitaPersona(){
 		return this.aggiungiPersona; 
 	}
 		
-	//Ritorna true se abbiamo premuto cancella
+	/**
+	 *  Ritorna true se abbiamo premuto cancella
+	 */
 	public boolean deleteMember(){
 		return this.deleteMember; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		aggiungiPersona = false;
 		deleteMember = false;
 		this.lblLista.setText("");
 		btnEliminaMembro.setEnabled(false);
 	}
-		
+	
+	/**
+	 *  Ritorna id membro
+	 */
 	public String getMemberId(){
 		return contenutoList[posListSelected+1][0].toString();
 	}
 	
+	/**
+	 *  Ritorna id lista
+	 */
 	public String getIdList(){
 		return contenutoList[posListSelected+1][2].toString();
 	}
 	
+	/**
+	 *  Ritorna membro
+	 */
 	public String getMember(){
 		return contenutoList[posListSelected+1][1].toString();
 	}
 	
+	/**
+	 *  Carica i dati nel componente list
+	 *  
+	 * @param list
+	 * 				le liste da caricare
+	 */
 	public void loadList(final Object[][] list){
 		this.contenutoList = list;
 		this.list.setModel(new AbstractListModel() {

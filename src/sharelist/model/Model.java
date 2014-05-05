@@ -371,7 +371,7 @@ public class Model implements ModelInterface {
 	 * 				password utente
 	 * @param idList
 	 * 				id lista
-	 * @param idAttivita'
+	 * @param idAttivita
 	 * 				id attivita'
 	 * * @param attivita
 	 * 				nome attivita'
