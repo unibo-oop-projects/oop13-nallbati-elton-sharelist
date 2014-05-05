@@ -250,14 +250,23 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua l'aggiunta di un'attivita'
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: id lista, nome attivita'
+	 */
 	@Override
 	public void commandAddAttivita(Object[] o){
 		try{
+			/* Chiedo al Modello di aggiungere un'attivita' */
 			Object[] addAttivita =  this.model.addAttivita(this.username, this.password, (String)o[0], (String)o[1]);
 			Integer success = (Integer)addAttivita[0];
 			if(success > 0){
+				/* Aggiunta attivita' effettuato con successo, quindi ricarico elenco attivita' */
 				this.commandLoadAttivita(this.username, this.password, (String)o[0]);
 			} else {
+				/* Aggiunta attivita' fallita */
 				this.view.commandFailed(new String((String)addAttivita[1]));
 			}
 		} catch (Exception e){
@@ -265,14 +274,23 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua la modifica di un'attivita'
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: id lista, id attivita', nome attivita', completo, note
+	 */
 	@Override
 	public void commandEditAttivita(Object[] o){
 		try{
+			/* Chiedo al Modello di modificare un'attivita' */
 			Object[] addList =  this.model.editAttivita(this.username, this.password, (String)o[0], (String)o[1], (String)o[2], (String)o[3], (String)o[4]);
 			Integer success = (Integer)addList[0];
 			if(success > 0){
+				/* Modifica attivita' effettuato con successo, quindi ricarico elenco attivita' */
 				this.commandLoadAttivita(this.username, this.password, (String)o[0]);
 			} else {
+				/* Modifica attivita' fallita */
 				this.view.commandFailed(new String((String)addList[1]));
 			}
 		} catch (Exception e){
@@ -280,14 +298,23 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua l'eleminazione di un'attivita'
+	 * 
+	 * @param o
+	 * 				Array di tipo Object che contiene: id lista, id attivita'
+	 */
 	@Override
 	public void commandDeleteAttivita(Object[] o){
 		try{
+			/* Chiedo al Modello di eliminare un'attivita' */
 			Object[] deleteAttivita =  this.model.deleteAttivita(this.username, this.password, (String)o[0], (String)o[1]);
 			Integer success = (Integer)deleteAttivita[0];
 			if(success > 0){
+				/* Eliminazione attivita' effettuato con successo, quindi ricarico elenco attivita' */
 				this.commandLoadAttivita(this.username, this.password, (String)o[0]);
 			} else {
+				/* Eliminazione attivita' fallita */
 				this.view.commandFailed(new String((String)deleteAttivita[1]));
 			}
 		} catch (Exception e){
@@ -295,42 +322,77 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Carica i membri di una lista
+	 * 
+	 * @param idList
+	 * 				id lista
+	 */
 	@Override
 	public void commandLoadMember(String idList){
 		try{
+			/* Chiedo al Modello di caricare i membri di una lista */
 			Object[][] member = this.model.loadMember(this.username, this.password, idList);
 			Integer success = (Integer)member[0][0];
 			if(success > 0){
+				/* Caricamento membri effettuato con successo */
 				this.applicationView.loadMember(member);
 			} else {
+				/* Caricamento membri fallito */
 				this.applicationView.commandFailed(new String((String)member[0][1]));
 			}	
 		} catch (Exception e){
 			this.applicationView.commandFailed(e.getMessage());
 		}
 	}
+	
+	/**
+	 * Aggiunge un membro ad una lista
+	 * 
+	 * @param username_new_person
+	 * 				username nuovo membro
+	 * @param idList
+	 * 				id lista
+	 * @param list
+	 * 				nome lista
+	 */
 	@Override
 	public void commandAggiungiMember(String username_new_person, String id_list, String list){
 		try{
+			/* Chiedo al Modello di aggiungere un membro ad una lista */
 			Object[] addMember =  this.model.addMember(this.username, this.password, username_new_person, id_list, list);
 			Integer success = (Integer)addMember[0];
 			if(success > 0){
+				/* Aggiunta membro effettuato con successo, quindi ricarico elenco membri */
 				this.commandLoadMember(id_list);
 			} else {
+				/* Aggiunta membro fallito */
 				this.view.commandFailed(new String((String)addMember[1]));
 			}
 		} catch (Exception e){
 			this.view.commandFailed(e.getMessage());
 		}
 	}
+	
+	/**
+	 * Aggiunge un membro ad una lista
+	 * 
+	 * @param id
+	 * 				id membro
+	 * @param idList
+	 * 				id lista
+	 */
 	@Override
 	public void commandDeleteMember(String id, String id_list){
 		try{
+			/* Chiedo al Modello di eliminare un membro da una lista */
 			Object[] deleteMember =  this.model.deleteMember(this.username, this.password, id, id_list);
 			Integer success = (Integer)deleteMember[0];
 			if(success > 0){
+				/* Eliminazione membro effettuato con successo, quindi ricarico elenco membri */
 				this.commandLoadMember(id_list);
 			} else {
+				/* Eliminazione membro fallito */
 				this.view.commandFailed(new String((String)deleteMember[1]));
 			}
 		} catch (Exception e){
@@ -338,50 +400,72 @@ public class Controller implements ViewObserver{
 		}
 	}
 	
+	/**
+	 * Effettua il caricamento delle notifiche.
+	 */
 	@Override
 	public void commandLoadNotification(){
 		try{
+			/* Chiedo al Modello di caricare le notifiche */
 			Object[][] notification = this.model.loadNotification(this.username, this.password);
 			Integer success = (Integer)notification[0][0];
 			if(success > 0){
+				/* Caricamento notifiche effettuato con successo */
 				this.applicationView.loadNotification(notification);
 			} else {
+				/* Caricamento notifiche fallito */
 				this.applicationView.commandFailed(new String((String)notification[0][1]));
 			}
-			
 		} catch (Exception e){
 			//this.applicationView.commandFailed(e.getMessage());
 		}
 	}
 	
+	/**
+	 * Invia notifica al server che l'utente ha accettato a partecipare ad una lista.
+	 * 
+	 * @param id
+	 * 				id notifica
+	 * @param idList
+	 * 				id lista
+	 */
 	@Override
 	public void commandAccettaListaNotification(String id, String id_list){
 		try{
+			/* Chiedo al Modello di inviare notifica al server che l'utente ha accettato a partecipare ad una lista */
 			Object[] notification = this.model.acceptListNotification(this.username, this.password, id, id_list);
 			Integer success = (Integer)notification[0];
 			if(success > 0){
+				/* Invio notifica al server che l'utente ha accettato a partecipare ad una lista effettuato con successo,
+				 * quindi ricarico notifiche e ricarico liste */
 				this.commandLoadNotification();
 				this.commandLoadList();
 			} else {
+				/* Invio notifica al server che l'utente ha accettato a partecipare ad una lista fallito */
 				this.applicationView.commandFailed(new String((String)notification[1]));
 			}
-			
 		} catch (Exception e){
 			this.applicationView.commandFailed(e.getMessage());
 		}
 	}
 	
+	/**
+	 * Invia notifica al server che l'utente ha letto le notifiche.
+	 */
 	@Override
 	public void commandReadNotification(){
 		try{
+			/* Chiedo al Modello di inviare notifica al server che l'utente ha letto le notifiche */
 			Object[] notification = this.model.readNotification(this.username, this.password);
 			Integer success = (Integer)notification[0];
 			if(success > 0){
+				/* Invio notifica al server che l'utente ha letto le notifiche effettuato con successo,
+				 * quindi ricarico notifiche */
 				this.commandLoadNotification();
 			} else {
+				/* Invio notifica al server che l'utente ha letto le notifiche fallito */
 				this.applicationView.commandFailed(new String((String)notification[1]));
 			}
-			
 		} catch (Exception e){
 			this.applicationView.commandFailed(e.getMessage());
 		}

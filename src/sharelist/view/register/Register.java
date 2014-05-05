@@ -20,6 +20,12 @@ import javax.swing.JTextField;
 
 import sharelist.view.login.LoginView;
 
+/**
+ * Registrazione di un nuovo utente
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class Register extends JDialog {
 
 	private static final long serialVersionUID = -8891090275523428074L;
@@ -31,6 +37,12 @@ public class Register extends JDialog {
 	private JTextField textField_Username;
 	private JPasswordField textField_Password;
 
+	/**
+	 * Costruttore Register
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public Register(LoginView view) {
 		super(view);
 		
@@ -163,30 +175,47 @@ public class Register extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_Nome.setText("");
 		this.textField_Cognome.setText("");
 		this.textField_Username.setText("");
 		this.textField_Password.setText("");
 	}
-		
+	
+	/**
+	 *  Ritorna il nome
+	 */
 	public String getName(){
 		return this.textField_Nome.getText();
 	}
 	
+	/**
+	 *  Ritorna il cognome
+	 */
 	public String getSurname(){
 		return this.textField_Cognome.getText();
 	}
 	
+	/**
+	 *  Ritorna username
+	 */
 	public String getUsername(){
 		return this.textField_Username.getText();
 	}
 	
+	/**
+	 *  Ritorna la password
+	 */
 	public String getPassword(){
 		return this.textField_Password.getText();
 	}

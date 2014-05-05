@@ -24,6 +24,12 @@ import javax.swing.JList;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
 
+/**
+ * Centro Notifiche utente
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class CentroNotifiche extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -35,6 +41,12 @@ public class CentroNotifiche extends JDialog {
 	public JLabel lblLista;
 	private JButton btnAccetta;
 	
+	/**
+	 * Costruttore CentroNotifiche
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public CentroNotifiche(ApplicationView view) {
 		super(view);
 		setResizable(false);
@@ -132,11 +144,17 @@ public class CentroNotifiche extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto accetta
+
+	/**
+	 *  Ritorna true se abbiamo premuto accetta
+	 */
 	public boolean accettaAction(){
 		return this.accetta; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		accetta = false;
 		this.lblLista.setText("");
@@ -144,20 +162,33 @@ public class CentroNotifiche extends JDialog {
 		list.setSelectedIndex(-1);
 	}
 	
-	
+	/**
+	 *  Ritorna id notifiche
+	 */
 	public String getIdNotificationWithAction(){
 		return contenutoList[posListSelected+1][0].toString();
 	}
 	
+	/**
+	 *  Ritorna id lista
+	 */
 	public String getIdListNotificationWithAction(){
 		return contenutoList[posListSelected+1][5].toString();
 	}
 	
+	/**
+	 *  Ritorna username proprietario notifica
+	 */
 	public String getUsernameOwnerNotificationWithAction(){
 		return contenutoList[posListSelected+1][1].toString();
 	}
 	
-	
+	/**
+	 *  Carica i dati nel componente list
+	 *  
+	 * @param list
+	 * 				le liste da caricare
+	 */
 	public void loadList(final Object[][] list){
 		this.contenutoList = list;
 		this.list.setModel(new AbstractListModel() {

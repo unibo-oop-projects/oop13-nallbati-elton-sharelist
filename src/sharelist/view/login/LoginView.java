@@ -13,6 +13,12 @@ import java.awt.event.WindowEvent;
 import javax.swing.*;
 import javax.swing.border.*;
 
+/**
+ * Registrazione di un nuovo utente
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class LoginView extends JFrame implements LoginViewInterface {
 	
 	private static final long serialVersionUID = -1330823594864047263L;
@@ -30,6 +36,12 @@ public class LoginView extends JFrame implements LoginViewInterface {
 	final private Register registerDialog = new Register(this);
 	private ViewObserver controller;
 	
+	/**
+	 * Costruttore LoginView
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public LoginView(){
 		super(WINDOW_TITLE);
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -39,39 +51,60 @@ public class LoginView extends JFrame implements LoginViewInterface {
 		this.setVisible(true);
 	}
 	
+	/**
+	 *  Permette al Controller di fare scomparire LoginView dopo essersi logati correttamente
+	 */
 	@Override
 	public void loginResponse(){
 		setVisible(false);
 		dispose();
 	}
 	
+	/**
+	 *  Permette di fare visualizzare all'utente messagi d'errore provenienti dal server
+	 *  
+	 * @param message
+	 * 				messaggio da visualizzare
+	 */
 	@Override
 	public void commandFailed(String message) {
-		JOptionPane.showMessageDialog(this,
-			    message,
-			    "Errore",
-			    JOptionPane.ERROR_MESSAGE);		
+		JOptionPane.showMessageDialog(this, message, "Errore", JOptionPane.ERROR_MESSAGE);		
 	}
 	
+	/**
+	 *  Permette di fare visualizzare all'utente l'esito della registrazione proveniente dal server
+	 *  
+	 * @param message
+	 * 				messaggio da visualizzare
+	 */
 	@Override
 	public void commandRegisterOk(String message) {
-		JOptionPane.showMessageDialog(this,
-			    message,
-			    "Esito Registrazione",
-			    JOptionPane.INFORMATION_MESSAGE);		
+		JOptionPane.showMessageDialog(this, message, "Esito Registrazione", JOptionPane.INFORMATION_MESSAGE);		
 	}
 	
+	/**
+	 *  Resetto i campi username e password
+	 */
 	@Override
 	public void clearData() {
 		textField_Username.setText("");
 		textField_Password.setText("");
 	}
 	
+	/**
+	 *  Assegno il controllore a LoginView
+	 *  
+	 * @param controller
+	 * 				Controllore
+	 */
 	@Override
 	public void attachViewObserver(ViewObserver controller){
 		this.controller = controller;
 	}
 	
+	/**
+	 *  Costruisco il Layout
+	 */
 	private void buildLayout(){		
 		setSize(new Dimension(300, 150));
 		setLocationRelativeTo(null);
@@ -146,6 +179,9 @@ public class LoginView extends JFrame implements LoginViewInterface {
 		}
 	}
 	
+	/**
+	 *  Setto gli ascoltatori
+	 */
 	private void setHandlers(){
 		this.JButton_Login.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
@@ -179,6 +215,9 @@ public class LoginView extends JFrame implements LoginViewInterface {
 		});
 	}
 	
+	/**
+	 *  Chiedo all'utente conferma per uscire dall'applicazione
+	 */
 	private void quitHandler(){
 		int n = JOptionPane.showConfirmDialog(this,
 			    "Vuoi chiudere veramente?",
