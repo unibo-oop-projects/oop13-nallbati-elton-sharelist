@@ -39,7 +39,12 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.*;
 
-
+/**
+ * Main View dell'applicazione
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class ApplicationView extends JFrame implements ApplicationViewInterface {
 	
 	private static final long serialVersionUID = 7705436275822570577L;

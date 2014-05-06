@@ -1,5 +1,12 @@
-<?php require_once('../Connections/oop.php'); ?>
 <?php
+/*
+ * Login al servizio
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
+require_once('../Connections/oop.php');
+
 if (!function_exists("GetSQLValueString")) {
 function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDefinedValue = "") 
 {
@@ -30,8 +37,6 @@ function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDe
   return $theValue;
 }
 }
-?>
-<?php
 // Se ricevo variabili di tipo POST
 if (!empty($_POST)) {
 	// Se non ricevo le variabili POST: username e password
@@ -42,7 +47,7 @@ if (!empty($_POST)) {
 		// uccido la pagina e non eseguo nessun altro codice
         die(json_encode($response));
     }
-	// Altrimenti, verifico se la variabile username è in formato email corretto
+	// Verifico se la variabile username è in formato email corretto
 	if (!preg_match("/([\w\-]+\@[\w\-]+\.[\w\-]+)/",$_POST['username'])){
 		// Prepro la risposta al client con un'insuccesso
 	 	$response["success"] = 0;
@@ -50,7 +55,6 @@ if (!empty($_POST)) {
 		// uccido la pagina e non eseguo nessun altro codice
      	die(json_encode($response));
 	}
-	
 	// Preparo query
   	$loginUsername=$_POST['username'];
   	$password=$_POST['password'];

@@ -1,12 +1,12 @@
 <?php
 /*
-Our "config.inc.php" file connects to database every time we include or require
-it within a php script.  Since we want this script to add a new user to our db,
-we will be talking with our database, and therefore,
-let's require the connection to happen:
-*/
-require_once('../Connections/oop.php'); ?>
-<?php
+ * Registrazione al servizio
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
+require_once('../Connections/oop.php');
+
 if (!function_exists("GetSQLValueString")) {
 function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDefinedValue = "") 
 {
@@ -37,104 +37,54 @@ function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDe
   return $theValue;
 }
 }
-
-//if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "form")) {
+// Se ricevo variabili di tipo POST
 if (!empty($_POST)) {
-	//
+	// Se non ricevo le variabili POST: username, password, name, surname
 	if (empty($_POST['username']) || empty($_POST['password']) || empty($_POST['name']) || empty($_POST['surname'])) {
-        
-        
-        // Create some data that will be the JSON response 
+        // Prepro la risposta al client con un'insuccesso
         $response["success"] = 0;
         $response["message"] = "Inserire tutti i dati, prego!";
-        
-        //die will kill the page and not execute any code below, it will also
-        //display the parameter... in this case the JSON data our Android
-        //app will parse
+        // uccido la pagina e non eseguo nessun altro codice
         die(json_encode($response));
     }
-
-$colname_esiste = "-1";
-if (isset($_POST['username'])){
-  $colname_esiste = $_POST['username'];
-}
-
-//Verifico formato email corretto
-if (!preg_match("/([\w\-]+\@[\w\-]+\.[\w\-]+)/",$colname_esiste)){
-	 $response["success"] = 0;
-     $response["message"] = "Formato email inserito errato!";
-     die(json_encode($response));
-}
-
-mysql_select_db($database_oop, $oop);
-$query_esiste = sprintf("SELECT * FROM users WHERE username = %s", GetSQLValueString($colname_esiste, "text"));
-$esiste = mysql_query($query_esiste, $oop) or die(mysql_error());
-$row_esiste = mysql_fetch_assoc($esiste);
-$totalRows_esiste = mysql_num_rows($esiste);
-
-$editFormAction = $_SERVER['PHP_SELF'];
-if (isset($_SERVER['QUERY_STRING'])) {
-  $editFormAction .= "?" . htmlentities($_SERVER['QUERY_STRING']);
-}
-	
-	 if ($totalRows_esiste) {
-        // For testing, you could use a die and message. 
-        //die("This username is already in use");
-        
-        //You could comment out the above die and use this one:
+	// Verifico se la variabile username è in formato email corretto
+	$colname_esiste = "-1";
+	if (isset($_POST['username'])){
+  		$colname_esiste = $_POST['username'];
+	}
+	if (!preg_match("/([\w\-]+\@[\w\-]+\.[\w\-]+)/",$colname_esiste)){
+		// Prepro la risposta al client con un'insuccesso
+	 	$response["success"] = 0;
+     	$response["message"] = "Formato email inserito errato!";
+		// uccido la pagina e non eseguo nessun altro codice
+     	die(json_encode($response));
+	}
+	// Prima di registrare il nuovo utente, verifico se username è già esistente
+	mysql_select_db($database_oop, $oop);
+	$query_esiste = sprintf("SELECT * FROM users WHERE username = %s", GetSQLValueString($colname_esiste, "text"));
+	$esiste = mysql_query($query_esiste, $oop) or die(mysql_error());
+	$row_esiste = mysql_fetch_assoc($esiste);
+	$totalRows_esiste = mysql_num_rows($esiste);
+	// Se username esiste già in database
+	if ($totalRows_esiste) {
+		// Prepro la risposta al client con un'insuccesso
         $response["success"] = 0;
         $response["message"] = "Spiacente, username non disponibile!";
+		// uccido la pagina e non eseguo nessun altro codice
         die(json_encode($response));
     }
-	
-	
-	
-	
-	
-	
-	
-	
-  $insertSQL = sprintf("INSERT INTO users (username, password, name, surname) VALUES (%s, %s, %s, %s)",
-                       GetSQLValueString($_POST['username'], "text"),
-                       GetSQLValueString($_POST['password'], "text"),
-					   GetSQLValueString($_POST['name'], "text"),
-                       GetSQLValueString($_POST['surname'], "text"));
-
-  mysql_select_db($database_oop, $oop);
-  $Result1 = mysql_query($insertSQL, $oop) or die(mysql_error());
-  
-  
-  
-  
-  //If we have made it this far without dying, we have successfully added
-    //a new user to our database.  We could do a few things here, such as 
-    //redirect to the login page.  Instead we are going to echo out some
-    //json data that will be read by the Android application, which will login
-    //the user (or redirect to a different activity, I'm not sure yet..)
+	// Utente nuovo, quindi proseguo con la registrazione
+  	$insertSQL = sprintf("INSERT INTO users (username, password, name, surname) VALUES (%s, %s, %s, %s)",
+                 	GetSQLValueString($_POST['username'], "text"),
+                    GetSQLValueString($_POST['password'], "text"),
+					GetSQLValueString($_POST['name'], "text"),
+                    GetSQLValueString($_POST['surname'], "text"));
+  	mysql_select_db($database_oop, $oop);
+  	$Result1 = mysql_query($insertSQL, $oop) or die(mysql_error());
+  	// Prepro la risposta al client con un successo
     $response["success"] = 1;
-    $response["message"] = "Registrazione avvenuta con successo. Effettuare il Login.";
+    $response["message"] = "Registrazione avvenuta con successo. Adesso puoi effettuare il Login.";
+	// uccido la pagina e non eseguo nessun altro codice
     echo json_encode($response);
-    
-    //for a php oop you could do a simple redirect and die.
-    //header("Location: login.php"); 
-    //die("Redirecting to login.php");
-} else {
-?>
-
-	<h1>Register New User</h1> 
-	<form name="form" action="<?php echo $editFormAction; ?>" method="POST"> 
-	    Username:<br /> 
-	    <input type="text" name="username" value="" /> 
-	    <br /><br /> 
-	    Password:<br /> 
-	    <input type="password" name="password" value="" /> 
-	    <br /><br /> 
-	    <input type="submit" value="Register" />
-	    <input type="hidden" name="MM_insert" value="form" /> 
-	</form>
-    <?php
 }
-
-
-//mysql_free_result($esiste);
 ?>
