@@ -1,5 +1,5 @@
 <?php
-# FileName="Connection_php_mysql.htm"
+# FileName="oop.php"
 # Type="MYSQL"
 # HTTP="true"
 $hostname_oop = "localhost";
