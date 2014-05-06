@@ -57,14 +57,19 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	final private AggiungiPersona aggiungiPersonaDialog = new AggiungiPersona(this);
 	final private CancellaAttivita cancellaAttivitaDialog = new CancellaAttivita(this);
 	final private CentroNotifiche centroNotificheDialog = new CentroNotifiche(this);
-	// Panel
+	// JPanel
 	private JPanel westPanel;
 	private JPanel buttonPane;
 	private JPanel panel_1;
 	private JPanel panel_2;
 	private JPanel panelModificaAttivita;
-	
+	// JTable
+	private static String[] PROPS = new String[]{"Descrizione", "Completato"};
+	private Object[][] INIT_DATA = new Object[][]{};
+	private JTable table = new JTable(new DefaultTableModel(INIT_DATA,PROPS));
+	// JList
 	private JList list = new JList();
+	// Variabili locali
 	private Object[][] contenutoList;
 	private Object[][] contenutoAttivita;
 	private Object[][] contenutoNotifiche;
@@ -72,10 +77,6 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	private Integer posListSelected;
 	private Integer posAttivitaSelected;
 	private int n_notificiche;
-	public static String[] PROPS = new String[]{"Descrizione", "Completato"};
-	private Object[][] INIT_DATA = new Object[][]{};
-	private JTable table = new JTable(new DefaultTableModel(INIT_DATA,PROPS));
-	
 	// Componenti Centro Notifiche
 	private JButton btnCentroNotifiche;
 	private JLabel lblUsername;
@@ -96,6 +97,12 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	private JLabel lblDescrizioneAttivita;
 	private JTextField textFieldDescrizioneAttivita;
 	
+	/**
+	 * Costruttore AggiungiAttivita
+	 * 
+	 * @param username
+	 * 				username utente logato
+	 */
 	public ApplicationView(String username) {
 		super(WINDOW_TITLE);
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -106,6 +113,12 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		this.lblUsername.setText(username);
 	}
 	
+	/**
+	 *  Carica i dati nel componente list
+	 *  
+	 * @param list
+	 * 				le liste da caricare
+	 */
 	@Override
 	public void loadList(final Object[][] list){
 		this.contenutoList = list;
@@ -119,6 +132,12 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		});
 	}
 	
+	/**
+	 *  Carica i dati nel componente table
+	 *  
+	 * @param attivita
+	 * 				le attivita da caricare
+	 */
 	@Override
 	public void loadAttivita(final Object[][] attivita){
 		this.attivita = attivita;
@@ -135,6 +154,12 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		((DefaultTableModel) this.table.getModel()).setDataVector(this.contenutoAttivita, PROPS);
 	}
 	
+	/**
+	 *  Carica le notifiche al JDialog centroNotificheDialog
+	 *  
+	 * @param notifiche
+	 * 				Array multidimensionale contenente tutte le notifiche utente
+	 */
 	@Override
 	public void loadNotification(final Object[][] notifiche){
 		this.contenutoNotifiche = notifiche;
@@ -145,34 +170,56 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 			}
 		}
 		String numero_notifiche = "Centro Notifiche ("+n_notificiche+")";
-		
 		this.btnCentroNotifiche.setText(numero_notifiche);
 		this.contenutoNotifiche = new Object[notifiche.length-1][7];
-		
 		this.centroNotificheDialog.loadList(notifiche);
 	}
 	
+	/**
+	 *  Carica le notifiche al JDialog centroNotificheDialog
+	 *  
+	 * @param notifiche
+	 * 				Array multidimensionale contenente tutte le notifiche utente
+	 */
 	@Override
 	public void loadMember(final Object[][] list){
 		this.condividiListaDialog.loadList(list);
 	}
 	
+	/**
+	 *  Assegno il controllore a ApplicationView
+	 *  
+	 * @param controller
+	 * 				Controllore
+	 */
 	@Override
 	public void attachViewObserver(ViewObserver controller){
 		this.controller = controller;
 	}
 	
+	/**
+	 *  Permette di fare visualizzare all'utente messagi d'errore provenienti dal server
+	 *  
+	 * @param message
+	 * 				messaggio da visualizzare
+	 */
 	@Override
 	public void commandFailed(String message) {
 		JOptionPane.showMessageDialog(this, message, "Errore", JOptionPane.ERROR_MESSAGE);		
 	}
 	
+	/**
+	 *  Resetto il componente table
+	 */
 	@Override
 	public void clearData() {
 		((DefaultTableModel)this.table.getModel()).setDataVector(INIT_DATA,PROPS);
 		
 	}
 	
+	/**
+	 *  Costruisco il Layout
+	 */
 	private void buildLayout(){	
 		westPanel = new JPanel();
 		resize();
@@ -432,6 +479,9 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		}
 	}
 
+	/**
+	 *  Setto gli ascoltatori
+	 */
 	private void setHandlers(){
 		this.btnCentroNotifiche.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
@@ -631,6 +681,9 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		});
 	}
 	
+	/**
+	 *  Setto i componenti, quando sono nello stato di modifica attivita'
+	 */
 	private void caricaRestoAttivita(){
 		if((int)attivita[posAttivitaSelected+1][3] == 1){
 			chckbxCompletatoAttivita.setSelected(true);
@@ -641,16 +694,25 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 		textAreaNoteAttivita.setText(attivita[posAttivitaSelected+1][4].toString());
 	}
 	
+	/**
+	 *  Risetto la dimensione della window a dimensione normale
+	 */
 	private void resize(){
 		setSize(new Dimension(630, 650));
 		setLocationRelativeTo(null);
 	}
 	
+	/**
+	 *  Espande la dimensione della window
+	 */
 	private void expand(){
 		setSize(new Dimension(875, 650));
 		setLocationRelativeTo(null);
 	}
 	
+	/**
+	 *  Chiedo all'utente conferma per uscire dall'applicazione
+	 */
 	private void quitHandler(){
 		int n = JOptionPane.showConfirmDialog(this,
 			    "Vuoi chiudere veramente?",
