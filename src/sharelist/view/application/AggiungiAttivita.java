@@ -17,6 +17,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Registrazione di un'attivita'
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class AggiungiAttivita extends JDialog {
 
 	private static final long serialVersionUID = -4841570460463190105L;
@@ -25,6 +31,12 @@ public class AggiungiAttivita extends JDialog {
 	
 	private JTextField textField_NuovaAttivita;
 
+	/**
+	 * Costruttore AggiungiAttivita
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public AggiungiAttivita(ApplicationView view) {
 		super(view);
 		setTitle("Aggiungi Attivita'");
@@ -100,15 +112,23 @@ public class AggiungiAttivita extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_NuovaAttivita.setText("");
 	}
-		
+	
+	/**
+	 *  Ritorna nome nuova attivita'
+	 */
 	public String getNuovaAttivita(){
 		return this.textField_NuovaAttivita.getText();
 	}

@@ -17,6 +17,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Modifica il nome di una lista
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class ModificaLista extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -25,6 +31,12 @@ public class ModificaLista extends JDialog {
 	
 	protected JTextField textField_ModificaLista;
 
+	/**
+	 * Costruttore ModificaLista
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public ModificaLista(ApplicationView view) {
 		super(view);
 		setTitle("Modifica Lista");
@@ -100,15 +112,23 @@ public class ModificaLista extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_ModificaLista.setText("");
 	}
-		
+	
+	/**
+	 *  Ritorna il nome della lista
+	 */
 	public String getModificaLista(){
 		return this.textField_ModificaLista.getText();
 	}

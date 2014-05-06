@@ -17,6 +17,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Cancella un'attivita'
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class CancellaAttivita extends JDialog {
 
 	private static final long serialVersionUID = 134415416815440561L;
@@ -25,6 +31,12 @@ public class CancellaAttivita extends JDialog {
 	
 	protected JTextField textField_CancellaAttivita;
 
+	/**
+	 * Costruttore CancellaAttivita
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public CancellaAttivita(ApplicationView view) {
 		super(view);
 		setTitle("Cancella Attivita");
@@ -109,15 +121,23 @@ public class CancellaAttivita extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_CancellaAttivita.setText("");
 	}
 	
+	/**
+	 *  Ritorna il nome dell'attivita'
+	 */
 	public String getCancellaAttivita(){
 		return this.textField_CancellaAttivita.getText();
 	}

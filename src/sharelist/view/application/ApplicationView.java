@@ -8,18 +8,19 @@ import sharelist.view.notification.CentroNotifiche;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.EventQueue;
 import java.awt.FlowLayout;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.*;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -27,46 +28,26 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
-import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JSplitPane;
 import javax.swing.JList;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JDesktopPane;
-import javax.swing.JInternalFrame;
-import javax.swing.table.TableModel;
 import javax.swing.AbstractListModel;
 import javax.swing.ListSelectionModel;
-
-import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-
-import javax.swing.*;
-import javax.swing.border.*;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.ListSelectionEvent;
+import javax.swing.*;
 
-import org.json.JSONObject;
-
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 public class ApplicationView extends JFrame implements ApplicationViewInterface {
 	
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 7705436275822570577L;
-	
+	// Titolo window
 	final public static String WINDOW_TITLE = "Sharelist";
-	
+	// Controllore
+	private ViewObserver controller;
+	// JDialog
 	final private AggiungiLista aggiungiListaDialog = new AggiungiLista(this);
 	final private ModificaLista modificaListaDialog = new ModificaLista(this);
 	final private CancellaLista cancellaListaDialog = new CancellaLista(this);
@@ -76,9 +57,12 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	final private AggiungiPersona aggiungiPersonaDialog = new AggiungiPersona(this);
 	final private CancellaAttivita cancellaAttivitaDialog = new CancellaAttivita(this);
 	final private CentroNotifiche centroNotificheDialog = new CentroNotifiche(this);
-	private ViewObserver controller;
+	// Panel
 	private JPanel westPanel;
 	private JPanel buttonPane;
+	private JPanel panel_1;
+	private JPanel panel_2;
+	private JPanel panelModificaAttivita;
 	
 	private JList list = new JList();
 	private Object[][] contenutoList;
@@ -92,26 +76,26 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	private Object[][] INIT_DATA = new Object[][]{};
 	private JTable table = new JTable(new DefaultTableModel(INIT_DATA,PROPS));
 	
+	// Componenti Centro Notifiche
+	private JButton btnCentroNotifiche;
+	private JLabel lblUsername;
+	// Componenti liste
 	private JButton btnAggiungiUnaLista;
 	private JButton btnModificaLista;
 	private JButton btnCancellaLista;
 	private JButton btnCondividi;
+	// Componenti Attivita'
 	private JButton btnAggiungiAttivita;
 	private JButton btnModificaAttivita;
 	private JButton btnCancellaAttivita;
-	//Componenti Modifica Attivita'
-	private JPanel panelModificaAttivita;
+	// Componenti Modifica Attivita'
 	private JCheckBox chckbxCompletatoAttivita;
 	private JLabel lblNoteAttivita;
 	private JTextArea textAreaNoteAttivita;
 	private JButton btnSalvaAttivita;
 	private JLabel lblDescrizioneAttivita;
 	private JTextField textFieldDescrizioneAttivita;
-	private JPanel panel_1;
-	private JPanel panel_2;
-	private JButton btnCentroNotifiche;
-	private JLabel lblUsername;
-
+	
 	public ApplicationView(String username) {
 		super(WINDOW_TITLE);
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);

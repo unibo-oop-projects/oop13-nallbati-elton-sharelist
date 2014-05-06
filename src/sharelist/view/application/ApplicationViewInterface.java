@@ -2,6 +2,12 @@ package sharelist.view.application;
 
 import sharelist.controller.ViewObserver;
 
+/**
+ * Interfaccia della ApplicationView dell'applicazione.
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public interface ApplicationViewInterface {
 
 	void loadList(Object[][] list);

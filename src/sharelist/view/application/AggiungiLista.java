@@ -17,6 +17,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Aggiunge una lista
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class AggiungiLista extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -25,6 +31,12 @@ public class AggiungiLista extends JDialog {
 	
 	private JTextField textField_NuovaLista;
 
+	/**
+	 * Costruttore AggiungiLista
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public AggiungiLista(ApplicationView view) {
 		super(view);
 		setTitle("Aggiungi Lista");
@@ -100,15 +112,23 @@ public class AggiungiLista extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_NuovaLista.setText("");
 	}
 		
+	/**
+	 *  Ritorna nome nuova lista
+	 */
 	public String getNuovaLista(){
 		return this.textField_NuovaLista.getText();
 	}

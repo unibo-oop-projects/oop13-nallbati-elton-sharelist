@@ -17,6 +17,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Cancella una lista
+ * 
+ * @author Elton Nallbati
+ * @version 1.0
+ */
 public class CancellaLista extends JDialog {
 
 	private static final long serialVersionUID = 660502698170947650L;
@@ -25,6 +31,12 @@ public class CancellaLista extends JDialog {
 	
 	protected JTextField textField_ModificaLista;
 
+	/**
+	 * Costruttore CancellaLista
+	 * 
+	 * @param view
+	 * 				View
+	 */
 	public CancellaLista(ApplicationView view) {
 		super(view);
 		setTitle("Cancella Lista");
@@ -109,11 +121,16 @@ public class CancellaLista extends JDialog {
 		}	
 	}
 	
-	//Ritorna true se abbiamo premuto OK
+	/**
+	 *  Ritorna true se abbiamo premuto OK
+	 */
 	public boolean getOKState(){
 		return this.okState; 
 	}
 	
+	/**
+	 *  Reinizializza i componenti
+	 */
 	public void reinit(){
 		this.textField_ModificaLista.setText("");
 	}
