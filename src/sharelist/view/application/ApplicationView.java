@@ -178,7 +178,7 @@ public class ApplicationView extends JFrame implements ApplicationViewInterface 
 	/**
 	 *  Carica le notifiche al JDialog centroNotificheDialog
 	 *  
-	 * @param notifiche
+	 * @param list
 	 * 				Array multidimensionale contenente tutte le notifiche utente
 	 */
 	@Override
